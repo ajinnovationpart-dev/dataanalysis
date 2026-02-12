@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 분석 AI Agent</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 데이터 분석 AI Agent</h1>
+            <p>Salesforce 독립형 로컬 실행 버전</p>
+        </header>
+
+        <main>
+            <!-- 파일 업로드 섹션 -->
+            <section class="upload-section">
+                <h2>파일 업로드</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".csv,.json,.pdf,.xlsx,.xls,.docx,.doc,.jpg,.jpeg,.png,.gif,.bmp,.webp" style="display: none;">
+                    <div class="upload-placeholder">
+                        <p>📁 파일을 드래그하거나 클릭하여 업로드</p>
+                        <p class="file-info">CSV, JSON, PDF, Excel, Word, 이미지 파일 지원 (최대 10MB)</p>
+                    </div>
+                </div>
+                <div id="fileInfo" class="file-info-display" style="display: none;"></div>
+            </section>
+
+            <!-- 분석 요청 섹션 -->
+            <section class="analysis-section">
+                <h2>분석 요청</h2>
+                <textarea 
+                    id="messageInput" 
+                    placeholder="분석 요청을 입력하세요 (예: 이 CSV 파일을 분석해주세요)"
+                    rows="3"
+                ></textarea>
+                <button id="startAnalysisBtn" class="btn-primary" disabled>분석 시작</button>
+            </section>
+
+            <!-- 진행률 표시 -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <h2>분석 진행률</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0%</div>
+                <div class="stages" id="stages"></div>
+            </section>
+
+            <!-- 결과 표시 -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>분석 결과</h2>
+                <div id="resultsContent"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

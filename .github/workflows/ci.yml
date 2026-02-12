@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: data-analysis-agent-local
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: data-analysis-agent-local/package-lock.json
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Create source artifact (no node_modules)
+        working-directory: .
+        run: |
+          tar -czf data-analysis-agent-local-src.tgz \
+            --exclude="data-analysis-agent-local/node_modules" \
+            --exclude="data-analysis-agent-local/uploads" \
+            --exclude="data-analysis-agent-local/coverage" \
+            --exclude="data-analysis-agent-local/.nyc_output" \
+            --exclude="data-analysis-agent-local/.env" \
+            data-analysis-agent-local
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-analysis-agent-local-src
+          path: data-analysis-agent-local-src.tgz
+          if-no-files-found: error
+

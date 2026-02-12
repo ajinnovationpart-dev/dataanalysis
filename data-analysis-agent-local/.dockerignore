@@ -1,0 +1,9 @@
+node_modules
+uploads
+coverage
+.nyc_output
+.env
+.env.*
+*.log
+.DS_Store
+
